@@ -52,7 +52,7 @@
   .chap{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:15px 16px;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
   .chap:hover{border-color:var(--red);transform:translateY(-1px);box-shadow:0 8px 22px rgba(179,38,30,.10)}
-  .chap-top{display:flex;gap:10px;align-items:flex-start;padding-right:34px}
+  .chap-top{display:flex;gap:10px;align-items:flex-start}
   .chap-badge{flex:none;width:40px;height:40px;border-radius:10px;background:var(--red-soft);
     color:var(--red-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
   .chap-name{font-size:14.5px;font-weight:700;line-height:1.45;margin:0}
@@ -62,12 +62,23 @@
   .chap-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;
     font-size:12px;color:var(--muted);gap:8px}
   .acc-ok{color:var(--ok)}
-  .reset{background:none;border:none;color:#9aa0a6;font-size:12px;cursor:pointer;
-    padding:4px 6px;border-radius:6px;line-height:1.2}
-  .reset:hover{color:var(--bad);background:var(--bad-soft)}
-  .chap .reset{position:absolute;top:10px;right:8px}
-  .foot{text-align:center;color:#9aa0a6;font-size:12px;margin-top:28px}
-  .foot .reset{font-size:12px}
+  .chap-progress{font-size:12px;color:var(--muted);min-width:0}
+  .chap-progress b{font-weight:800}
+  .btn-reset{display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    height:32px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;
+    color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+    transition:background .15s,border-color .15s,color .15s,transform .12s;
+    -webkit-tap-highlight-color:transparent}
+  .btn-reset .ic{width:14px;height:14px;flex:none}
+  .btn-reset:hover:not(:disabled){border-color:var(--red);color:var(--red);background:var(--red-soft)}
+  .btn-reset:active:not(:disabled){transform:scale(.97)}
+  .btn-reset:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .btn-reset:disabled{opacity:1;color:#a4a9af;border-color:#e9ecef;background:#fcfcfd;cursor:not-allowed}
+  .chap .btn-reset{height:30px;padding:0 8px;font-size:12px;margin-left:auto}
+  .foot{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;
+    color:#9aa0a6;font-size:12px;margin-top:28px}
+  .foot .btn-reset{height:30px;font-size:12px}
+  .btn-clear:hover:not(:disabled){border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
 
   /* ---------- 练习页 ---------- */
   .p-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
@@ -87,6 +98,8 @@
 
   .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
     margin-bottom:12px;flex-wrap:wrap}
+  .toolbar-right{display:flex;align-items:center;gap:10px;margin-left:auto;
+    flex-wrap:wrap;justify-content:flex-end}
   .switch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
     cursor:pointer;user-select:none;-webkit-user-select:none}
   .switch input{display:none}
@@ -144,7 +157,7 @@
 
   /* ---------- 悬浮按钮 ---------- */
   .float-btn{position:fixed;right:16px;z-index:60;border:none;cursor:pointer;
-    box-shadow:0 6px 18px rgba(0,0,0,.22);font-family:inherit}
+    box-shadow:0 6px 18px rgba(0,0,0,.22);font-family:inherit;transition:opacity .15s}
   .reveal-btn{bottom:88px;height:44px;border-radius:22px;padding:0 14px;
     background:rgba(31,35,40,.94);color:#fff;font-size:13px;font-weight:700;
     display:flex;align-items:center;gap:7px;
@@ -168,6 +181,19 @@
   .top-btn.show{display:flex}
   body.view-home .reveal-btn{display:none}
 
+  /* ---------- 重置提示条 ---------- */
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);z-index:70;
+    display:flex;align-items:center;gap:12px;max-width:min(92vw,560px);
+    background:#1f2328;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;
+    font-size:13px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.28);
+    opacity:0;pointer-events:none;transition:opacity .16s,transform .16s}
+  .toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+  .toast .toast-text{min-width:0}
+  .toast button{flex:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);
+    color:#ffd699;border-radius:7px;padding:4px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .toast button:hover{background:rgba(255,255,255,.18)}
+  .toast button:focus-visible{outline:2px solid #ffd699;outline-offset:2px}
+
   @media (max-width:1040px){
     .reveal-btn{width:50px;height:50px;border-radius:50%;padding:0;
       justify-content:center}
@@ -186,6 +212,7 @@
     .stem{font-size:15px}
     .opt{font-size:14px;padding:9px 10px}
     .p-title h2{font-size:17px}
+    html.toast-on .top-btn{opacity:0;pointer-events:none}
   }
 </style>
 </head>
@@ -199,6 +226,7 @@
   <span class="lbl">显示答案</span>
 </button>
 <button id="toTop" class="float-btn top-btn" type="button" aria-label="回到顶部">↑ 顶部</button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 var BANK = /*__BANK__*/;
@@ -214,6 +242,12 @@ var BANK = /*__BANK__*/;
   var app = document.getElementById('app');
   var state = { view: 'home', chapterId: null, tab: 'single', random: false, order: null, listKey: null };
   var revealOn = false;
+
+  var ICON_RESET = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+  var ICON_TRASH = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>';
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null, toastRemain = 4000, toastDeadline = 0, undoSnapshot = null;
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -257,15 +291,20 @@ var BANK = /*__BANK__*/;
       var s = stats(idsOfChapter(ch));
       var badge = ch.id === 'intro' ? '导' : ('0' + idx).slice(-2);
       var accTxt = s.done
-        ? '正确率 <b class="' + (s.acc >= 80 ? 'acc-ok' : '') + '">' + s.acc + '%</b>'
-        : '正确率 —';
+        ? ' · 正确率 <b class="' + (s.acc >= 80 ? 'acc-ok' : '') + '">' + s.acc + '%</b>'
+        : '';
+      var canReset = s.done > 0;
       return '<article class="chap" data-nav="#/c/' + ch.id + '/s">' +
         '<div class="chap-top"><div class="chap-badge">' + badge + '</div>' +
         '<h3 class="chap-name">' + esc(ch.name) + '</h3></div>' +
         '<div class="chap-meta">' + ch.single.length + ' 单选 · ' + ch.multiple.length + ' 多选</div>' +
         '<div class="bar"><i style="width:' + pct(s.done, s.total) + '%"></i></div>' +
-        '<div class="chap-foot"><span>已做 ' + s.done + '/' + s.total + '</span><span>' + accTxt + '</span></div>' +
-        '<button class="reset" type="button" data-reset="' + ch.id + '">重置</button>' +
+        '<div class="chap-foot">' +
+          '<span class="chap-progress">已做 ' + s.done + '/' + s.total + accTxt + '</span>' +
+          '<button class="btn-reset" type="button" data-reset-chapter="' + ch.id + '"' +
+            (canReset ? '' : ' disabled') + ' title="重置本章（单选+多选）"' +
+            ' aria-label="重置' + esc(ch.name) + '整章记录">' + ICON_RESET + '重置本章</button>' +
+        '</div>' +
       '</article>';
     }).join('');
 
@@ -290,7 +329,10 @@ var BANK = /*__BANK__*/;
       '</div>' +
       '<div class="sec-title"><span>章节练习</span><span>共 ' + ALL_IDS.length + ' 题</span></div>' +
       '<div class="grid">' + cards + '</div>' +
-      '<div class="foot">练习记录保存在本机浏览器 · <button class="reset" id="resetAll" type="button">清除全部记录</button></div>';
+      '<div class="foot"><span>练习记录保存在本机浏览器</span>' +
+        '<button class="btn-reset btn-clear" id="resetAll" type="button"' + (all.done ? '' : ' disabled') +
+          ' aria-label="清空全部练习记录">' + ICON_TRASH + '清空全部记录</button>' +
+      '</div>';
   }
 
   /* ---------------- 练习页 ---------------- */
@@ -381,11 +423,12 @@ var BANK = /*__BANK__*/;
 
   function updateViewStats() {
     var el = document.getElementById('viewStats');
-    if (!el) return;
     var items = currentItems();
     var ids = items.map(function (it) { return qid(it.ch, state.tab, it.idx); });
     var s = stats(ids);
-    el.textContent = '已做 ' + s.done + '/' + s.total + (s.done ? ' · 正确率 ' + s.acc + '%' : '');
+    if (el) el.textContent = '已做 ' + s.done + '/' + s.total + (s.done ? ' · 正确率 ' + s.acc + '%' : '');
+    var rb = document.getElementById('resetView');
+    if (rb) rb.disabled = s.done === 0;
   }
 
   function setRevealUI(on) {
@@ -416,6 +459,11 @@ var BANK = /*__BANK__*/;
     var sub = ch ? (ch.single.length + ' 单选 · ' + ch.multiple.length + ' 多选')
                  : ('18 章 · ' + sN + ' 单选 · ' + mN + ' 多选');
     var base = ch ? '#/c/' + ch.id : '#/mix';
+    var typeName = state.tab === 'single' ? '单选' : '多选';
+    var resetLabel = state.view === 'mixed' ? '重置全部' + typeName : '重置' + typeName;
+    var resetAria = state.view === 'mixed'
+      ? '重置全部' + typeName + '题记录'
+      : '重置本章' + typeName + '题记录';
 
     app.innerHTML =
       '<div class="p-head">' +
@@ -431,7 +479,13 @@ var BANK = /*__BANK__*/;
       '<div class="toolbar">' +
         '<label class="switch"><input type="checkbox" id="randomToggle"' + (state.random ? ' checked' : '') + '>' +
           '<span class="knob"></span>随机顺序</label>' +
-        '<span class="view-stats" id="viewStats"></span>' +
+        '<div class="toolbar-right">' +
+          '<span class="view-stats" id="viewStats"></span>' +
+          '<button class="btn-reset" id="resetView" type="button" data-reset-view' +
+            ' title="重置当前题型记录" aria-label="' + resetAria + '">' +
+            ICON_RESET + resetLabel +
+          '</button>' +
+        '</div>' +
       '</div>' +
       '<div id="qList"></div>';
 
@@ -484,28 +538,110 @@ var BANK = /*__BANK__*/;
     syncReveal();
   }
 
-  function resetChapter(id) {
+  function keysOfChapterTab(ch, tab) {
+    return ch[tab].map(function (_, i) { return qid(ch, tab, i); });
+  }
+  function keysOfType(tab) {
+    var out = [];
+    BANK.chapters.forEach(function (ch) {
+      ch[tab].forEach(function (_, i) { out.push(qid(ch, tab, i)); });
+    });
+    return out;
+  }
+  function snapshotKeys(keys) {
+    var snap = {};
+    keys.forEach(function (k) { if (progress[k]) snap[k] = progress[k]; });
+    return snap;
+  }
+  function rerenderCurrent(keepScroll) {
+    var y = window.scrollY;
+    if (state.view === 'home') renderHome(); else renderList();
+    if (keepScroll) window.scrollTo(0, y);
+  }
+  function resetScope(keys, textOf) {
+    var snap = snapshotKeys(keys);
+    var n = Object.keys(snap).length;
+    if (!n) return;
+    keys.forEach(function (k) { delete progress[k]; });
+    persist();
+    rerenderCurrent(true);
+    showToast(textOf(n), snap);
+  }
+  function resetChapterAll(id) {
     var ch = chById(id);
     if (!ch) return;
-    if (!confirm('确定要重置「' + ch.name + '」的练习记录吗？')) return;
-    idsOfChapter(ch).forEach(function (k) { delete progress[k]; });
+    resetScope(idsOfChapter(ch), function (n) {
+      return '已重置「' + esc(ch.name) + '」' + n + ' 条记录';
+    });
+  }
+  function resetPractice() {
+    var tab = state.tab;
+    var ch = state.view === 'chapter' ? chById(state.chapterId) : null;
+    var keys = ch ? keysOfChapterTab(ch, tab) : keysOfType(tab);
+    var typeName = tab === 'single' ? '单选' : '多选';
+    resetScope(keys, function (n) {
+      return ch
+        ? '已重置「' + esc(ch.name) + ' · ' + typeName + '」' + n + ' 条记录'
+        : '已重置「混合 · ' + typeName + '」' + n + ' 条记录';
+    });
+  }
+  function clearAll() {
+    var snap = snapshotKeys(Object.keys(progress));
+    var n = Object.keys(snap).length;
+    if (!n) return;
+    progress = {};
     persist();
-    renderHome();
+    rerenderCurrent(true);
+    showToast('已清空全部 ' + n + ' 条记录', snap);
+  }
+
+  function showToast(text, snap) {
+    undoSnapshot = snap;
+    toastEl.innerHTML = '<span class="toast-text">' + text + '</span>' +
+      '<button type="button" data-undo>撤销</button>';
+    toastEl.classList.add('show');
+    document.documentElement.classList.add('toast-on');
+    toastStart(4000);
+  }
+  function toastStart(ms) {
+    clearTimeout(toastTimer);
+    toastRemain = ms;
+    toastDeadline = Date.now() + ms;
+    toastTimer = setTimeout(hideToast, ms);
+  }
+  function toastPause() {
+    if (!toastEl.classList.contains('show')) return;
+    clearTimeout(toastTimer);
+    toastRemain = Math.max(0, toastDeadline - Date.now());
+  }
+  function toastResume() {
+    if (!toastEl.classList.contains('show') || toastRemain <= 0) return;
+    toastStart(toastRemain);
+  }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toastEl.classList.remove('show');
+    toastEl.innerHTML = '';
+    document.documentElement.classList.remove('toast-on');
+    undoSnapshot = null;
+  }
+  function undoReset() {
+    var snap = undoSnapshot;
+    if (!snap) return;
+    Object.keys(snap).forEach(function (k) { progress[k] = snap[k]; });
+    persist();
+    hideToast();
+    rerenderCurrent(true);
   }
 
   document.addEventListener('click', function (e) {
     var t = e.target;
 
-    if (t.closest('#resetAll')) {
-      if (confirm('确定要清除全部练习记录吗？此操作不可恢复。')) {
-        progress = {};
-        persist();
-        renderHome();
-      }
-      return;
-    }
-    var rst = t.closest('[data-reset]');
-    if (rst) { resetChapter(rst.getAttribute('data-reset')); return; }
+    if (t.closest('[data-undo]')) { undoReset(); return; }
+    if (t.closest('#resetAll')) { clearAll(); return; }
+    var rch = t.closest('[data-reset-chapter]');
+    if (rch) { resetChapterAll(rch.getAttribute('data-reset-chapter')); return; }
+    if (t.closest('[data-reset-view]')) { resetPractice(); return; }
 
     var nav = t.closest('[data-nav]');
     if (nav) { location.hash = nav.getAttribute('data-nav'); return; }
@@ -536,6 +672,13 @@ var BANK = /*__BANK__*/;
     var b = document.getElementById('toTop');
     if (b) b.classList.toggle('show', window.scrollY > 320);
   }, { passive: true });
+
+  toastEl.addEventListener('mouseenter', toastPause);
+  toastEl.addEventListener('mouseleave', toastResume);
+  toastEl.addEventListener('focusin', toastPause);
+  toastEl.addEventListener('focusout', function (e) {
+    if (!toastEl.contains(e.relatedTarget)) toastResume();
+  });
 
   function route() {
     var h = location.hash.replace(/^#\/?/, '');
